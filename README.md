@@ -4,7 +4,7 @@
 
 Program v dvokanalnem EKG zapisu **106** iz baze [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/) samodejno najde srčne utripe in jih razvrsti na **normalne (N)** in **ventrikularne / abnormalne (V)**. Iz prvih anotiranih utripov zgradi dva referenčna templata, nato pa s korelacijo med signalom in templatoma poišče vse utripe v celotnem zapisu.
 
-> Celoten opis metod, slik in analize napak je v poročilu `Porocilo_EKG_NV_detekcija.pdf`.
+> Celoten opis metod, slik in analize napak je v poročilu `Porocilo_EKG_detekcija.pdf`.
 
 ## Rezultati
 
@@ -45,8 +45,8 @@ Podatke postavi v mapo `ecg_data/`:
 
 ```
 heartbeat-detection/
-├── ecg_detect.py
-├── Porocilo_EKG_NV_detekcija.pdf
+├── heartbeat.py
+├── Porocilo_EKG_detekcija.pdf
 ├── README.md
 └── ecg_data/
     ├── 106.mat       #dvokanalni EKG signal
@@ -56,7 +56,7 @@ heartbeat-detection/
 Nato:
 
 ```bash
-python ecg_detect.py
+python heartbeat.py
 ```
 
 Program izpiše statistiko (zaznano, zadetki, precision, recall, F1) za oba kanala ter primerjavo števila zaznanih utripov med kanaloma. Grafa z izsekom signala, korelacijami in templati se shranita kot `kanal_1.png` in `kanal_2.png`.
